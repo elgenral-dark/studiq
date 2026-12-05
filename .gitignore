@@ -1,0 +1,5 @@
+**/node_modules/
+project/.next/
+server/.env
+server/data/secret.key
+server/data/studymate.db*

@@ -1,0 +1,8 @@
+# نسخة احتياطية يوميًا الساعة 3 الفجر (بتحتفظ بآخر 14 نسخة).
+# بدون Docker:  crontab -e  وضيف السطر ده (عدّل المسار):
+0 3 * * * cd /opt/studiq/server && /usr/bin/node --disable-warning=ExperimentalWarning scripts/backup.js >> /var/log/studiq-backup.log 2>&1
+# مع Docker Compose:
+# 0 3 * * * cd /opt/studiq/server && docker compose exec -T app node --disable-warning=ExperimentalWarning scripts/backup.js >> /var/log/studiq-backup.log 2>&1
+#
+# عشان النسخة تبقى كمان بره السيرفر (مهم!) ضيف قبل التشغيل متغير BACKUP_UPLOAD_CMD، مثلًا مع rclone:
+#   BACKUP_UPLOAD_CMD='rclone copy "$BACKUP_FILE" remote:studiq-backups'

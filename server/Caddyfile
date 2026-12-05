@@ -1,0 +1,9 @@
+# {$DOMAIN} بيتقرا من .env. لو بتشغّل من غير Docker غيّر app:4000 إلى 127.0.0.1:4000
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy app:4000
+}

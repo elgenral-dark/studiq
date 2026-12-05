@@ -1,0 +1,35 @@
+# تشغيل studiQ مع HTTPS تلقائي (Caddy بيجيب الشهادة لوحده من Let's Encrypt).
+# قبل أول تشغيل:  mkdir -p data backups && sudo chown -R 1000:1000 data backups
+#                 node scripts/gen-env.js --domain دومينك.com --email إيميل-الأدمن@دومينك.com
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      BACKUP_DIR: /backups
+      HOST: 0.0.0.0
+    volumes:
+      - ./data:/data
+      - ./backups:/backups
+    expose:
+      - "4000"
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:
